@@ -63,7 +63,7 @@
     },
     {
       "path": "components/ui/ContextMenuSub.vue",
-      "content": "<script setup lang=\"ts\">\nimport { ContextMenuSub as ContextMenuSubPrimitive, type ContextMenuSubProps } from 'reka-ui'\n\nconst props = defineProps<ContextMenuSubProps>()\n</script>\n\n<template>\n  <ContextMenuSubPrimitive v-bind=\"props\">\n    <slot />\n  </ContextMenuSubPrimitive>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport {\n  ContextMenuSub as ContextMenuSubPrimitive,\n  useForwardPropsEmits,\n  type ContextMenuSubProps,\n  type ContextMenuSubEmits,\n} from 'reka-ui'\n\nconst props = defineProps<ContextMenuSubProps>()\nconst emits = defineEmits<ContextMenuSubEmits>()\n// Forward only set props: Vue casts an absent `open` to false, so the submenu never opened.\nconst forwarded = useForwardPropsEmits(props, emits)\n</script>\n\n<template>\n  <ContextMenuSubPrimitive v-bind=\"forwarded\">\n    <slot />\n  </ContextMenuSubPrimitive>\n</template>\n",
       "type": "registry:ui"
     },
     {

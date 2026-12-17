@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "components/ui/Tooltip.vue",
-      "content": "<script setup lang=\"ts\">\nimport { TooltipRoot, type TooltipRootProps } from 'reka-ui'\n\ndefineProps<TooltipRootProps>()\n</script>\n\n<template>\n  <TooltipRoot v-bind=\"$props\">\n    <slot />\n  </TooltipRoot>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport { TooltipRoot, useForwardPropsEmits, type TooltipRootProps, type TooltipRootEmits } from 'reka-ui'\n\nconst props = defineProps<TooltipRootProps>()\nconst emits = defineEmits<TooltipRootEmits>()\n// Forward only set props: Vue casts an absent `open` to false, so the tooltip never showed.\nconst forwarded = useForwardPropsEmits(props, emits)\n</script>\n\n<template>\n  <TooltipRoot v-bind=\"forwarded\">\n    <slot />\n  </TooltipRoot>\n</template>\n",
       "type": "registry:ui"
     },
     {

@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "components/ui/AlertDialog.vue",
-      "content": "<script setup lang=\"ts\">\nimport { AlertDialogRoot } from 'reka-ui'\n\nconst props = defineProps<{\n  open?: boolean\n  defaultOpen?: boolean\n}>()\nconst emit = defineEmits<{\n  'update:open': [value: boolean]\n}>()\n</script>\n\n<template>\n  <AlertDialogRoot v-bind=\"props\" @update:open=\"emit('update:open', $event)\">\n    <slot />\n  </AlertDialogRoot>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport {\n  AlertDialogRoot,\n  useForwardPropsEmits,\n  type AlertDialogProps,\n  type AlertDialogEmits,\n} from 'reka-ui'\n\nconst props = defineProps<AlertDialogProps>()\nconst emits = defineEmits<AlertDialogEmits>()\n// Forward only set props: Vue casts an absent `open` to false, pinning the dialog closed.\nconst forwarded = useForwardPropsEmits(props, emits)\n</script>\n\n<template>\n  <AlertDialogRoot v-bind=\"forwarded\">\n    <slot />\n  </AlertDialogRoot>\n</template>\n",
       "type": "registry:ui"
     },
     {

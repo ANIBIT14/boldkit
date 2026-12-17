@@ -9,6 +9,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [3.6.3] — 2026-12-17 — Vue overlay fixes
+
+A Vue patch release. Three more root wrappers had the bug fixed for Dialog, Sheet and Popover in
+v3.6.1: Vue turns an unset boolean prop into `false`, so `open` reached Reka as a controlled
+`false` and the component stayed closed.
+
+### Fixed
+- **AlertDialog** (Vue): never opened from its trigger unless `v-model:open` was bound.
+- **Tooltip** (Vue): the unset `open` prop reached Reka as a controlled `false`.
+- **ContextMenuSub** (Vue): same bug, so submenus stayed closed.
+- All three now use `useForwardPropsEmits`, which forwards only the props the caller set, plus
+  their `update:open` events. Regression tests are in `audit-regressions.test.ts`.
+
 ## [3.6.2] — 2026-11-22 — Emoji shapes
 
 Ten new shapes, taking the library from 55 to 65. Eight are emoji-inspired faces and reactions

@@ -188,6 +188,7 @@ describe('Reka root wrappers stay uncontrolled', () => {
     ['Sheet', () => import('@/components/ui/Sheet.vue'), 'DialogTrigger'],
     ['Popover', () => import('@/components/ui/Popover.vue'), 'PopoverTrigger'],
     ['Collapsible', () => import('@/components/ui/Collapsible.vue'), 'CollapsibleTrigger'],
+    ['AlertDialog', () => import('@/components/ui/AlertDialog.vue'), 'AlertDialogTrigger'],
   ] as const
   for (const [name, load, trigger] of cases) {
     it(`${name} opens from its trigger without v-model`, async () => {
@@ -199,6 +200,25 @@ describe('Reka root wrappers stay uncontrolled', () => {
       )
       await w.get('button').trigger('click')
       expect(w.get('button').attributes('aria-expanded')).toBe('true')
+      w.unmount()
+    })
+  }
+})
+
+describe('Reka roots without a trigger test leave `open` unset', () => {
+  // Hover/submenu-only roots: assert the cast `open: false` never reaches Reka.
+  const cases = [
+    ['Tooltip', () => import('@/components/ui/Tooltip.vue'), 'TooltipRoot', 'TooltipProvider'],
+    ['ContextMenuSub', () => import('@/components/ui/ContextMenuSub.vue'), 'ContextMenuSub', 'ContextMenuRoot'],
+  ] as const
+  for (const [name, load, primitive, wrapper] of cases) {
+    it(`${name} forwards no open prop when unset`, async () => {
+      const Root = (await load()).default
+      const reka = await import('reka-ui')
+      const w = mount(
+        defineComponent({ components: { Root, Outer: reka[wrapper] }, template: '<Outer><Root /></Outer>' })
+      )
+      expect(w.findComponent(reka[primitive]).props('open')).toBeUndefined()
       w.unmount()
     })
   }
