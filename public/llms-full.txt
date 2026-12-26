@@ -2,7 +2,7 @@
 
 > BoldKit is a free, open-source neubrutalism (neobrutalism) UI component library for React, Vue 3 & Nuxt. Components are copied into your project via the shadcn CLI — not imported from an npm package. This is the MAXIMUM-coverage reference: the curated summary, followed by a complete index of every page and every installable component. For the concise version see https://boldkit.dev/llms.txt
 
-This file is generated from BoldKit's source of truth (route metadata + the built registry). Counts: 71+ components, 14 charts, 65 shapes, 15 blocks, 7 templates, 19 canvas effects.
+This file is generated from BoldKit's source of truth (route metadata + the built registry). Counts: 71+ components, 14 charts, 65 shapes, 20 blocks, 7 templates, 19 canvas effects.
 
 ---
 
@@ -1249,7 +1249,7 @@ Every indexable page on boldkit.dev with its meta title and description.
 
 ### BoldKit — Neubrutalism UI for React & Vue 3
 https://boldkit.dev/
-Free neubrutalism UI library for React & Vue 3. 71+ components, 15 blocks, 7 templates, 65 shapes, 14 charts. Install via shadcn CLI.
+Free neubrutalism UI library for React & Vue 3. 71+ components, 20 blocks, 7 templates, 65 shapes, 14 charts. Install via shadcn CLI.
 
 ### Documentation
 https://boldkit.dev/docs
@@ -1299,9 +1299,9 @@ WCAG AA accessibility matrix for BoldKit neubrutalism components. Per-component 
 https://boldkit.dev/templates
 Free neubrutalism page templates for React and Vue 3. 7 full-page templates: landing pages, portfolios, dashboards, pricing, blog, product, and docs.
 
-### 15 Section Blocks
+### 20 Section Blocks
 https://boldkit.dev/blocks
-15 free neubrutalism section blocks for React & Vue 3 — 10 marketing blocks (hero, features, testimonials, CTA, stats, FAQ, footer) and 5 application blocks.
+20 free neubrutalism section blocks for React & Vue 3 — 10 marketing blocks (hero, features, testimonials, CTA, stats, FAQ, footer) and 5 application blocks.
 
 ### Dot Matrix Studio — Pixel Art & Animation Editor
 https://boldkit.dev/studio

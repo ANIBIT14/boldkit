@@ -103,7 +103,7 @@ Neubrutalism (or neo-brutalism) is a bold design aesthetic characterized by:
 | **23 Canvas Effects** | Animated canvas components — Mesh Gradient, Swirl, God Rays, Pulsing Border, Dither, Halftone, CRT, Truchet, Aurora, Flow Field, Plasma, Metaballs and more. Each pauses off-screen and in background tabs, caps its pixel budget, and honours `prefers-reduced-motion`. |
 | **Math Curve Components** | Animated loaders, progress bars, and backgrounds powered by 15 mathematical curves |
 | **Motion System** | Shared motion tokens, `<Motion>` / `<Reveal>`, stepped loading states, View Transition recipes; every animation honours `prefers-reduced-motion` |
-| **15 Blocks & 7 Templates** | Marketing and application page sections plus full-page templates (copy-paste from the docs) |
+| **20 Blocks & 7 Templates** | Marketing and application page sections plus full-page templates (copy-paste from the docs) |
 | **React & Vue 3** | Full support for both frameworks |
 | **Nuxt Ready** | SSR-compatible with shadcn-nuxt module |
 | **shadcn CLI** | Install via `shadcn` (React) or `shadcn-vue` (Vue/Nuxt) |

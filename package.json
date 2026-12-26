@@ -36,6 +36,7 @@
     "contrast": "tsx scripts/audit-contrast.ts",
     "prerender": "tsx scripts/prerender.ts",
     "sitemap": "tsx scripts/generate-sitemap.ts",
+    "indexnow": "tsx scripts/indexnow.ts",
     "llms": "tsx scripts/generate-llms-full.ts",
     "preview": "vite preview",
     "lint": "eslint .",

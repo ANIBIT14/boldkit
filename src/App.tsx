@@ -95,7 +95,9 @@ function PageLoader() {
 // just swaps.
 function RouteTransition({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
-  const recipe = useNavigationType() === 'POP' ? 'none' : 'bk-hard-wipe'
+  // Docs pages swap instantly: a wipe on every sidebar click slows reading.
+  const isDocs = /^\/(docs|components|blocks)(\/|$)/.test(pathname)
+  const recipe = useNavigationType() === 'POP' || isDocs ? 'none' : 'bk-hard-wipe'
   return (
     <ViewTransition key={pathname} enter={recipe} exit={recipe} default="none">
       {children}

@@ -6,7 +6,7 @@ export const COUNTS = {
   components: 71,
   charts: 14,
   shapes: 65,
-  blocks: 15,
+  blocks: 20,
   templates: 7,
 } as const
 
@@ -481,7 +481,7 @@ export function getAllRoutes(): SitemapRoute[] {
   const UPDATED: Record<string, string> = {
     '/canvas-effects': '2026-08-27',   // 4 new effects + shared lifecycle rewrite
     // v3.6: new components, and pages whose content or install instructions changed
-    '/': '2026-10-10',
+    '/': '2026-12-26',
     '/docs/installation': '2026-10-10',
     '/themes': '2026-10-10',
     '/components': '2026-10-10',
@@ -501,6 +501,12 @@ export function getAllRoutes(): SitemapRoute[] {
     '/components/donut-chart': '2026-10-10',
     '/components/radar-chart': '2026-10-10',
     '/components/radial-bar-chart': '2026-10-10',
+    // v3.6.2 shapes, v3.6.3 Vue overlay fixes
+    '/shapes': '2026-11-22',
+    '/shapes/builder': '2026-11-22',
+    '/components/alert-dialog': '2026-12-17',
+    '/components/tooltip': '2026-12-17',
+    '/components/context-menu': '2026-12-17',
   }
   const lastmodFor = (path: string) => UPDATED[path] ?? LAST_MODIFIED
 
