@@ -8,6 +8,7 @@ export const COUNTS = {
   shapes: 65,
   blocks: 20,
   templates: 7,
+  canvasEffects: 23,
 } as const
 
 export const DEFAULT_OG_IMAGE =

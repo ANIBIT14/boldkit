@@ -73,7 +73,7 @@ function main(): void {
 
 > BoldKit is a free, open-source neubrutalism (neobrutalism) UI component library for React, Vue 3 & Nuxt. Components are copied into your project via the shadcn CLI — not imported from an npm package. This is the MAXIMUM-coverage reference: the curated summary, followed by a complete index of every page and every installable component. For the concise version see ${SITE_URL}/llms.txt
 
-This file is generated from BoldKit's source of truth (route metadata + the built registry). Counts: ${COUNTS.components}+ components, ${COUNTS.charts} charts, ${COUNTS.shapes} shapes, ${COUNTS.blocks} blocks, ${COUNTS.templates} templates, 19 canvas effects.
+This file is generated from BoldKit's source of truth (route metadata + the built registry). Counts: ${COUNTS.components}+ components, ${COUNTS.charts} charts, ${COUNTS.shapes} shapes, ${COUNTS.blocks} blocks, ${COUNTS.templates} templates, ${COUNTS.canvasEffects} canvas effects.
 
 ---
 
