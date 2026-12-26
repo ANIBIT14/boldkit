@@ -1401,7 +1401,7 @@ export function Home() {
             <Stamp size="sm" variant="secondary" rotation="none">MIT</Stamp>
           </div>
           <div className="absolute -bottom-2 left-8 opacity-75 hidden md:block pointer-events-none select-none" style={{ transform: 'rotate(-6deg)' }}>
-            <Stamp size="sm" rotation="none">v3.4</Stamp>
+            <Stamp size="sm" rotation="none">v3.6</Stamp>
           </div>
           <div className="absolute bottom-4 -right-3 opacity-85 hidden sm:block pointer-events-none select-none" style={{ transform: 'rotate(9deg)' }}>
             <Sticker variant="secondary" rotation="none" size="sm">Open Source</Sticker>
