@@ -60,7 +60,7 @@ export function Footer() {
                 <Badge variant="secondary" className="text-[9px] px-1 py-0 h-4">v3.6</Badge>
               </Link>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-[220px]">
-                Neubrutalism UI components for React and Vue 3. Open source, MIT licensed.
+                Neubrutalism UI components for React, Vue 3, and Svelte. Open source, MIT licensed.
               </p>
               {/* Social icons */}
               <div className="flex items-center gap-2 pt-1">
