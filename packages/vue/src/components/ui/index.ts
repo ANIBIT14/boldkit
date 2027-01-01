@@ -404,3 +404,53 @@ export { buttonVariants } from './button-variants'
 
 // Templates
 export * from '../templates'
+
+// Number Field
+export { default as NumberField } from './NumberField.vue'
+export { default as NumberFieldContent } from './NumberFieldContent.vue'
+export { default as NumberFieldInput } from './NumberFieldInput.vue'
+export { default as NumberFieldIncrement } from './NumberFieldIncrement.vue'
+export { default as NumberFieldDecrement } from './NumberFieldDecrement.vue'
+
+// Questionnaire
+export { default as Questionnaire } from './Questionnaire.vue'
+export * from './questionnaire-types'
+
+// Toast
+export { default as Toaster } from './Toaster.vue'
+export { default as ToastStack } from './ToastStack.vue'
+export * from './toast'
+
+// Chat
+export { default as MessageScroller } from './MessageScroller.vue'
+export { default as MessageScrollerContent } from './MessageScrollerContent.vue'
+export { default as MessageScrollerJumpButton } from './MessageScrollerJumpButton.vue'
+export { default as Message } from './Message.vue'
+export { default as MessageAvatar } from './MessageAvatar.vue'
+export { default as MessageHeader } from './MessageHeader.vue'
+export { default as MessageContent } from './MessageContent.vue'
+export { default as MessageFooter } from './MessageFooter.vue'
+export { default as Bubble } from './Bubble.vue'
+export { default as Attachment } from './Attachment.vue'
+export { default as Marker } from './Marker.vue'
+export * from './message-scroller-context'
+
+// Trace + Code Block (agent steps and their output)
+export { default as Trace } from './Trace.vue'
+export { default as TraceLine } from './TraceLine.vue'
+export { default as TraceIcon } from './TraceIcon.vue'
+export { default as TraceTitle } from './TraceTitle.vue'
+export { default as TraceDescription } from './TraceDescription.vue'
+export { default as TraceCollapsible } from './TraceCollapsible.vue'
+export { default as TraceCollapsibleTrigger } from './TraceCollapsibleTrigger.vue'
+export { default as TraceCollapsibleContent } from './TraceCollapsibleContent.vue'
+export type { TraceStatus } from './trace-context'
+export { default as CodeBlock } from './CodeBlock.vue'
+export { default as CodeBlockHeader } from './CodeBlockHeader.vue'
+export { default as CodeBlockTitle } from './CodeBlockTitle.vue'
+export { default as CodeBlockActions } from './CodeBlockActions.vue'
+export { default as CodeBlockCopyButton } from './CodeBlockCopyButton.vue'
+export { default as CodeBlockContent } from './CodeBlockContent.vue'
+export { default as CodeBlockLine } from './CodeBlockLine.vue'
+export { default as CodeBlockFooter } from './CodeBlockFooter.vue'
+export * from './code-block-variants'

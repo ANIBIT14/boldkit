@@ -15,6 +15,7 @@ import { Copy, Check, AlertCircle, Palette, Sun, Moon, Download } from 'lucide-r
 import { themePresets, neutralPalette, type ThemePreset } from '@/config/theme-presets'
 import { Layout } from '@/components/layout'
 import { ReactIcon, SvelteIcon, VueIcon } from '@/hooks/use-framework'
+import { circularReveal } from '@/hooks/use-theme'
 import { SEO, pageSEO } from '@/components/SEO'
 
 // Helper functions for color conversion
@@ -630,7 +631,7 @@ export function ThemeBuilder({ embedded = false }: ThemeBuilderProps) {
                       className="group relative flex flex-col border-2 border-foreground hover:shadow-[3px_3px_0px_hsl(var(--foreground))] hover:-translate-x-[1px] hover:-translate-y-[1px] transition duration-100 overflow-hidden"
                     >
                       <button
-                        onClick={() => applyPreset(preset)}
+                        onClick={(e) => circularReveal(() => applyPreset(preset), e.currentTarget)}
                         className="flex flex-col text-left"
                       >
                         {/* Color strip */}
@@ -659,6 +660,12 @@ export function ThemeBuilder({ embedded = false }: ThemeBuilderProps) {
                     </div>
                   ))}
                 </div>
+                <p className="mt-4 text-xs text-muted-foreground">
+                  Each preset also installs from the registry:{' '}
+                  <code className="bg-muted px-1 border">npx shadcn@latest add @boldkit/theme-&lt;name&gt;</code>
+                  {' '}(Vue: <code className="bg-muted px-1 border">npx shadcn-vue@latest add https://boldkit.dev/r/vue/theme-&lt;name&gt;.json</code>).
+                  It merges the colours into your BoldKit stylesheet.
+                </p>
               </CardContent>
             </Card>
 

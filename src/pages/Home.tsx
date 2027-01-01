@@ -15,12 +15,18 @@ import { MathCurveLoader } from '@/components/ui/math-curve-loader'
 import { Sparkline } from '@/components/ui/chart'
 import { GaugeChart } from '@/components/ui/chart'
 import { DonutChart } from '@/components/ui/chart'
+import { NumberField, NumberFieldContent, NumberFieldDecrement, NumberFieldIncrement, NumberFieldInput } from '@/components/ui/number-field'
+import { Toaster, toast } from '@/components/ui/toast'
+import { Message, MessageContent, MessageHeader } from '@/components/ui/message'
+import { Bubble } from '@/components/ui/bubble'
+import { Marker } from '@/components/ui/marker'
 import { Layout } from '@/components/layout'
 import {
   Copy, Check, ArrowRight, Zap, Palette, Code2, Smartphone,
-  Github, Layers, TrendingUp, DollarSign, LayoutGrid, Sparkles,
+  Layers, TrendingUp, DollarSign, LayoutGrid, Sparkles, Shapes as ShapesIcon,
   Settings, LogIn, FileX, Package, BarChart3, Wand2, Cpu,
 } from 'lucide-react'
+import { Github } from '@/components/icons/brand'
 import { useState, useEffect, useRef, type CSSProperties } from 'react'
 import mcpLogo from '@lobehub/icons-static-svg/icons/mcp.svg?raw'
 import { SEO, pageSEO } from '@/components/SEO'
@@ -39,6 +45,8 @@ import { useCountUp } from '@/hooks/use-count-up'
 import { COUNTS } from '@/config/routes-meta'
 import {
   GearShape, Star5Shape, BlobShape, LightningShape, BurstShape, HexagonShape,
+  SmileyShape, MeltingFaceShape, WinkShape, SkullShape, FlameShape, SparklesShape, HundredShape, EyesShape,
+  DaisyShape, OrbitShape,
 } from '@/components/ui/shapes'
 import {
   AsciiSpiral, AsciiVortex, AsciiMatrix, AsciiGrid,
@@ -100,7 +108,7 @@ const MARQUEE_SEP_COLORS = ['text-primary', 'text-secondary', 'text-accent', 'te
 const DONUT_DATA = [
   { name: 'UI', value: 55, fill: 'hsl(var(--primary))' },
   { name: 'Charts', value: 14, fill: 'hsl(var(--secondary))' },
-  { name: 'Shapes', value: 64, fill: 'hsl(var(--accent))' },
+  { name: 'Shapes', value: COUNTS.shapes, fill: 'hsl(var(--accent))' },
   { name: 'Blocks', value: 15, fill: 'hsl(var(--success))' },
 ]
 const DONUT_CONFIG = {
@@ -147,20 +155,33 @@ export function Home() {
     <>
       <SEO {...pageSEO.home} />
       <Layout>
+        {/* Outside the showcase section: its entrance transform would become the
+            containing block for the toast viewport's position: fixed. */}
+        <Toaster position="bottom-right" />
 
         {/* ── ANNOUNCEMENT BAR ───────────────────────────────────────── */}
-        <a
-          href="https://favgrab.boldkit.dev/convert"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-center justify-center gap-3 border-b-3 border-foreground bg-primary px-4 py-2 hover:bg-primary/90 transition-colors"
-        >
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary-foreground/70" style={MONO}>New Tool</span>
-          <span className="h-3 w-[2px] bg-primary-foreground/30" />
-          <span className="text-xs font-bold text-primary-foreground" style={MONO}>
-            FavGrab — Extract favicons &amp; convert images, free in your browser
-          </span>
-        </a>
+        <div className="flex items-stretch border-b-3 border-foreground bg-primary">
+          <Link
+            to="/components/chat"
+            className="group flex flex-1 items-center justify-center gap-3 px-4 py-2 hover:bg-primary/90 transition-colors"
+          >
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary-foreground/70" style={MONO}>New in v3.6</span>
+            <span className="h-3 w-[2px] bg-primary-foreground/30" />
+            <span className="text-xs font-bold text-primary-foreground" style={MONO}>
+              Chat kit for AI assistants, Toast stacks, Questionnaire &amp; Number Field — React &amp; Vue
+            </span>
+            <ArrowRight className="hidden h-3.5 w-3.5 text-primary-foreground transition-transform group-hover:translate-x-0.5 sm:block" />
+          </Link>
+          <a
+            href="https://favgrab.boldkit.dev/convert"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center border-l-3 border-foreground px-4 text-[10px] font-black uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90 md:flex"
+            style={MONO}
+          >
+            FavGrab ↗
+          </a>
+        </div>
 
         {/* ══════════════════════════════════════════════════════════════
             ACT 1 — HERO
@@ -201,7 +222,7 @@ export function Home() {
                     <SvelteIcon className="h-4 w-4" /> Svelte
                   </Badge>
                   <span className="h-4 w-[2px] bg-foreground/20 hidden sm:block" />
-                  <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground hidden sm:block" style={MONO}>v3.5.4</span>
+                  <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground hidden sm:block" style={MONO}>v3.6.1</span>
                 </div>
 
                 {/* Giant masthead — newspaper column style */}
@@ -300,7 +321,7 @@ export function Home() {
 
                 {/* Row header */}
                 <div className="border-b-3 border-foreground bg-foreground px-4 py-2 flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-[0.25em] text-background" style={MONO}>BoldKit v3.4 — Live Preview</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.25em] text-background" style={MONO}>BoldKit v3.6 — Live Preview</span>
                   <div className="flex gap-1">
                     <div className="h-2.5 w-2.5 bg-primary" />
                     <div className="h-2.5 w-2.5 bg-secondary" />
@@ -345,7 +366,7 @@ export function Home() {
                       <span className="text-[9px] font-black uppercase tracking-[0.2em] text-accent" style={MONO}>Canvas Effects</span>
                     </div>
                     <div className="absolute top-3 right-3">
-                      <Badge variant="accent" className="text-[8px] px-1.5 py-0 h-4">New v3.4</Badge>
+                      <Badge variant="accent" className="text-[8px] px-1.5 py-0 h-4">Live</Badge>
                     </div>
                   </div>
 
@@ -354,12 +375,12 @@ export function Home() {
                     <div className="mb-2.5 text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground" style={MONO}>Shapes</div>
                     <div className="grid grid-cols-3 gap-2">
                       {([
-                        { Component: GearShape,      bg: 'bg-primary',   color: 'hsl(var(--primary-foreground))',   anim: 'spin'   },
+                        { Component: SmileyShape,    bg: 'bg-primary',   color: 'hsl(var(--warning))',              anim: 'spin'   },
                         { Component: Star5Shape,     bg: 'bg-secondary', color: 'hsl(var(--secondary-foreground))', anim: 'pulse'  },
                         { Component: BlobShape,      bg: 'bg-accent',    color: 'hsl(var(--accent-foreground))',    anim: 'float'  },
                         { Component: LightningShape, bg: 'bg-warning',   color: 'hsl(var(--warning-foreground))',   anim: 'wiggle' },
                         { Component: BurstShape,     bg: 'bg-info',      color: 'hsl(var(--info-foreground))',      anim: 'bounce' },
-                        { Component: HexagonShape,   bg: 'bg-success',   color: 'hsl(var(--success-foreground))',   anim: 'glitch' },
+                        { Component: FlameShape,     bg: 'bg-success',   color: 'hsl(var(--destructive))',          anim: 'glitch' },
                       ] as const).map(({ Component, bg, color, anim }) => (
                         <div key={anim} className={`${bg} border-2 border-foreground/20 flex items-center justify-center py-2`}>
                           <Component size={28} color={color} animation={anim} speed="normal" />
@@ -460,7 +481,7 @@ export function Home() {
             {[
               { count: componentsCount.count, suffix: '+', ref: componentsCount.ref, label: 'Components', bg: 'bg-primary',   icon: <Package className="h-5 w-5" />,  borders: 'border-r-3 border-b-3 md:border-b-0 border-foreground' },
               { count: chartsCount.count,     suffix: '',  ref: chartsCount.ref,     label: 'Chart Types', bg: 'bg-info',      icon: <BarChart3 className="h-5 w-5" />, borders: 'border-b-3 md:border-b-0 md:border-r-3 border-foreground' },
-              { count: shapesCount.count,     suffix: '',  ref: shapesCount.ref,     label: 'SVG Shapes',  bg: 'bg-accent',    icon: <Sparkles className="h-5 w-5" />, borders: 'border-r-3 md:border-r-3 border-foreground' },
+              { count: shapesCount.count,     suffix: '',  ref: shapesCount.ref,     label: 'SVG Shapes',  bg: 'bg-accent',    icon: <ShapesIcon className="h-5 w-5" />, borders: 'border-r-3 md:border-r-3 border-foreground' },
               { count: blocksCount.count,     suffix: '',  ref: blocksCount.ref,     label: 'Blocks',      bg: 'bg-secondary', icon: <LayoutGrid className="h-5 w-5" />, borders: '' },
             ].map((stat) => (
               <div key={stat.label} ref={stat.ref} className={`${stat.bg} ${stat.borders} p-6 md:p-10 flex flex-col gap-1`}>
@@ -497,10 +518,22 @@ export function Home() {
               <div className="flex flex-col items-end gap-1.5">
                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground" style={MONO}>Recently Added</span>
                 <div className="flex gap-1.5 flex-wrap justify-end">
-                  {['Canvas Effects', 'ASCII Shapes', 'Math Curves', 'Carousel', 'Sidebar', 'Timeline'].map((label) => (
-                    <span key={label} className="border-2 border-foreground bg-background px-2 py-0.5 text-[10px] font-bold" style={MONO}>
+                  {[
+                    ['Chat Kit', '/components/chat'],
+                    ['Toast', '/components/toast'],
+                    ['Questionnaire', '/components/questionnaire'],
+                    ['Number Field', '/components/number-field'],
+                    ['Theme Presets', '/themes'],
+                    ['Canvas Effects', '/canvas-effects'],
+                  ].map(([label, to]) => (
+                    <Link
+                      key={label}
+                      to={to}
+                      className="border-2 border-foreground bg-background px-2 py-0.5 text-[10px] font-bold transition-colors hover:bg-accent"
+                      style={MONO}
+                    >
                       {label}
-                    </span>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -517,7 +550,7 @@ export function Home() {
                     <BarChart3 className="h-3.5 w-3.5 mr-1.5" /> Charts
                   </TabsTrigger>
                   <TabsTrigger value="shapes">
-                    <Sparkles className="h-3.5 w-3.5 mr-1.5" /> Shapes
+                    <ShapesIcon className="h-3.5 w-3.5 mr-1.5" /> Shapes
                   </TabsTrigger>
                   <TabsTrigger value="blocks">
                     <LayoutGrid className="h-3.5 w-3.5 mr-1.5" /> Blocks
@@ -528,6 +561,61 @@ export function Home() {
               {/* ── Components Tab ── */}
               <TabsContent value="components">
                 <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  <Card className="md:col-span-2 lg:col-span-3">
+                    <CardHeader className="border-b-3 border-foreground bg-accent">
+                      <CardTitle className="flex items-center gap-2" style={MONO}>
+                        New in v3.6 <Badge variant="default" className="text-[10px]">React + Vue</Badge>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-5">
+                      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+                        <div className="space-y-3 border-3 border-foreground bg-muted/30 p-4">
+                          <Message from="user">
+                            <MessageHeader name="You" />
+                            <MessageContent><Bubble variant="primary">Make my dashboard louder.</Bubble></MessageContent>
+                          </Message>
+                          <Message from="assistant">
+                            <MessageHeader name="BoldBot" />
+                            <MessageContent><Bubble>Thicker borders, hard shadows, one clashing accent. Want a draft?</Bubble></MessageContent>
+                          </Message>
+                          <Marker active>Drafting layout…</Marker>
+                        </div>
+                        <div className="flex flex-col gap-4">
+                          <NumberField defaultValue={3} min={0} max={10}>
+                            <NumberFieldContent>
+                              <NumberFieldDecrement />
+                              <NumberFieldInput aria-label="Quantity" />
+                              <NumberFieldIncrement />
+                            </NumberFieldContent>
+                          </NumberField>
+                          <Button
+                            variant="secondary"
+                            onClick={() => toast.success('Shipped v3.6', { description: 'Four new components, React & Vue' })}
+                          >
+                            Fire a toast
+                          </Button>
+                          <div className="grid grid-cols-2 gap-2">
+                            {[
+                              ['Chat Kit', '/components/chat'],
+                              ['Toast', '/components/toast'],
+                              ['Questionnaire', '/components/questionnaire'],
+                              ['Number Field', '/components/number-field'],
+                            ].map(([label, to]) => (
+                              <Link
+                                key={label}
+                                to={to}
+                                className="flex items-center justify-between border-3 border-foreground bg-background px-3 py-2 text-xs font-bold uppercase tracking-wide shadow-[3px_3px_0px_hsl(var(--shadow-color))] transition hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none"
+                                style={MONO}
+                              >
+                                {label} <ArrowRight className="h-3.5 w-3.5" />
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
                   <Card className="md:col-span-2">
                     <CardHeader className="border-b-3 border-foreground bg-primary">
                       <CardTitle style={MONO}>Buttons</CardTitle>
@@ -576,9 +664,7 @@ export function Home() {
 
                   <Card>
                     <CardHeader className="border-b-3 border-foreground bg-accent">
-                      <CardTitle className="flex items-center gap-2" style={MONO}>
-                        Spinners <Badge variant="secondary" className="text-[10px]">New</Badge>
-                      </CardTitle>
+                      <CardTitle style={MONO}>Spinners</CardTitle>
                     </CardHeader>
                     <CardContent className="pt-5">
                       <div className="flex flex-wrap items-center gap-6">
@@ -617,9 +703,7 @@ export function Home() {
 
                   <Card className="md:col-span-2">
                     <CardHeader className="border-b-3 border-foreground bg-success">
-                      <CardTitle className="flex items-center gap-2" style={MONO}>
-                        Stat Cards <Badge variant="accent" className="text-[10px]">New</Badge>
-                      </CardTitle>
+                      <CardTitle style={MONO}>Stat Cards</CardTitle>
                     </CardHeader>
                     <CardContent className="pt-5">
                       <div className="grid sm:grid-cols-2 gap-4">
@@ -765,6 +849,19 @@ export function Home() {
 
               {/* ── Shapes Tab ── */}
               <TabsContent value="shapes">
+                <div className="mb-6 border-3 border-foreground bg-warning/15 p-4 shadow-[4px_4px_0px_hsl(var(--shadow-color))]">
+                  <div className="mb-3 flex items-center gap-2">
+                    <Badge variant="default" className="text-[10px]">New in v3.6.2</Badge>
+                    <span className="text-xs font-bold uppercase tracking-wide" style={MONO}>Emoji pack, Daisy &amp; Orbit</span>
+                  </div>
+                  <div className="grid grid-cols-5 gap-3 sm:grid-cols-10">
+                    {[SmileyShape, MeltingFaceShape, WinkShape, SkullShape, FlameShape, SparklesShape, HundredShape, EyesShape, DaisyShape, OrbitShape].map((C) => (
+                      <Link key={C.displayName} to="/shapes" aria-label={`${C.displayName} in the shape library`} className="flex items-center justify-center border-2 border-foreground bg-background p-2 transition hover:-translate-y-0.5">
+                        <C size={40} />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 max-w-2xl">
                   {([
                     { Component: GearShape,      anim: 'spin',   label: 'Spin',   bg: 'bg-primary',   color: 'hsl(var(--primary-foreground))'   },
@@ -788,7 +885,7 @@ export function Home() {
                 </div>
 
                 <div className="mt-6">
-                  <p className="mb-3 text-sm text-muted-foreground" style={MONO}>{COUNTS.shapes} shapes total — badges, geometric, decorative, arrows, icons</p>
+                  <p className="mb-3 text-sm text-muted-foreground" style={MONO}>{COUNTS.shapes} shapes total: emoji, badges, geometric, decorative, mathematical</p>
                   <div className="flex gap-3 flex-wrap">
                     <Link to="/shapes">
                       <Button variant="outline" className="gap-2">Browse All Shapes <ArrowRight className="h-4 w-4" /></Button>
@@ -1321,7 +1418,7 @@ export function Home() {
             <Stamp size="sm" variant="secondary" rotation="none">MIT</Stamp>
           </div>
           <div className="absolute -bottom-2 left-8 opacity-75 hidden md:block pointer-events-none select-none" style={{ transform: 'rotate(-6deg)' }}>
-            <Stamp size="sm" rotation="none">v3.4</Stamp>
+            <Stamp size="sm" rotation="none">v3.6</Stamp>
           </div>
           <div className="absolute bottom-4 -right-3 opacity-85 hidden sm:block pointer-events-none select-none" style={{ transform: 'rotate(9deg)' }}>
             <Sticker variant="secondary" rotation="none" size="sm">Open Source</Sticker>

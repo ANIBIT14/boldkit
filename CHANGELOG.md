@@ -5,6 +5,185 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+---
+
+## [3.6.3] — 2026-12-17 — Vue overlay fixes
+
+A Vue patch release. Three more root wrappers had the bug fixed for Dialog, Sheet and Popover in
+v3.6.1: Vue turns an unset boolean prop into `false`, so `open` reached Reka as a controlled
+`false` and the component stayed closed.
+
+### Fixed
+- **AlertDialog** (Vue): never opened from its trigger unless `v-model:open` was bound.
+- **Tooltip** (Vue): the unset `open` prop reached Reka as a controlled `false`.
+- **ContextMenuSub** (Vue): same bug, so submenus stayed closed.
+- All three now use `useForwardPropsEmits`, which forwards only the props the caller set, plus
+  their `update:open` events. Regression tests are in `audit-regressions.test.ts`.
+
+## [3.6.2] — 2026-11-22 — Emoji shapes
+
+Ten new shapes, taking the library from 55 to 65. Eight are emoji-inspired faces and reactions
+(including a melting face, after Distorted Face, Emojipedia's most popular new emoji of 2026); two
+are retro trend shapes. All are drawn from scratch in the BoldKit style and ship for React and Vue.
+
+### Added
+- **Emoji shapes** (React + Vue, `shapes`): `SmileyShape`, `MeltingFaceShape`, `WinkShape`,
+  `SkullShape`, `FlameShape`, `SparklesShape`, `HundredShape`, `EyesShape`, grouped as the new
+  `EmojiShapes` collection. Facial features use the foreground token, so they read in both themes.
+- **`DaisyShape`** (Organic): a retro daisy with a `petals` prop (3–16, default 8).
+- **`OrbitShape`** (Celestial): a nucleus with three tilted rings and electrons.
+- Docs: an "Emoji" category on `/shapes`, every new shape in the Shape Builder, and a
+  "New in v3.6.2" strip on the homepage.
+
+### Fixed
+- **Bubble** (React): a clamped bubble re-created its ResizeObserver on every streamed chunk
+  (`children` was an effect dependency). It now keeps one observer per clamp and re-measures new
+  content in a separate effect. Vue was already correct.
+- Shape counts: the site said 64 (and 45 in places) while the library had 55; every count is now 65.
+  `llms.txt` listed shape names that don't exist (`StarShape`, `OrganicShape`…); it now lists the
+  real 65.
+- Gear no longer carries a "New" badge on `/shapes`.
+- **KochSnowflakeShape** failed `vue-tsc` in every create-vue project (`@vue/tsconfig` enables
+  `noUncheckedIndexedAccess`): 9 errors on install. Fixed in Vue and React.
+- Shape Builder listed 45 shapes; it now lists all 65 (Heptagon…Torus were missing).
+
+## [3.6.1] — 2026-11-20 — Trace, Code Block, theme reveal + a Vue overlay fix
+
+Two components for agent interfaces, matching shadcn's October release: what the agent did
+(**Trace**) and the code and output it produced (**Code Block**). The release also carries
+the October motion pass and a serious Vue fix: uncontrolled Dialogs, Sheets, Popovers,
+Collapsibles and Dropdown Menus never opened.
+
+### Added
+- **Trace** (React + Vue, `trace`): agent steps (reasoning, tool calls, sources, plans) as
+  lines with an icon, title, description and status. `running` fills the icon box with accent,
+  shimmers the title and sets `aria-busy`; `pending` dashes and fades it; `error` goes
+  destructive. Lines expand through Collapsible into detail on a 3px rail, and nest.
+- **Code Block** (React + Vue, `code-block`): a bordered slab with a hard shadow, plus a
+  header, title, actions (floating on hover when placed in the block itself), copy button
+  (success fill + pop on copy, announced politely), line numbers, wrapping, added / removed /
+  highlighted lines with screen-reader prefixes kept out of copied text, a footer, a
+  `destructive` variant and a `sm` size for tool output inside a Trace. Vue takes plain text
+  through `code`; React through children.
+- **Theme reveal** (React + Vue): `setTheme(theme, { origin })` wipes the new theme in as a
+  circle growing from `origin` (an element, or a viewport point). `circularReveal(update, origin)`
+  does the same for any other swap. Ships in the existing `use-theme` item and needs no
+  stylesheet; unsupported browsers, reduced motion and SSR fall back to an instant swap.
+- **Bubble `typing` and `streaming`** (React + Vue, `chat`): stepped hopping dots before a reply
+  starts (with a screen-reader "Typing…" label), and a blinking block caret after the last line
+  while tokens arrive. Both set `aria-busy`; both are still under `prefers-reduced-motion` and
+  use system colours in forced-colors mode.
+- Docs site: route changes use the `hard-wipe` recipe via React's `<ViewTransition>` (skipped on
+  first load and back/forward); Theme Builder presets reveal from the clicked swatch.
+
+### Fixed
+- Docs site theme toggle: the circular reveal never showed — React flipped the theme class
+  before the browser captured the old view, so the circle revealed dark over dark.
+- `use-theme` (React + Vue) no longer throws when `localStorage` is blocked (private mode,
+  sandboxed iframes).
+- Vue `Input` dropped every declared native prop (`placeholder`, `disabled`, `name`, `id`,
+  `required`, `maxlength`, …) — they never reached the `<input>`. Questionnaire's "Other…"
+  field lost its placeholder as a result.
+- **Vue `Dialog`, `Sheet`, `Popover`, `Collapsible`, `DropdownMenu`, `ContextMenu`, `HoverCard`,
+  `Select`, `Accordion`, `Tabs`, `RadioGroup`, `ToggleGroup`** forwarded Vue's cast of absent
+  boolean props. `open` arrived as `false`, so the uncontrolled overlays (trigger, no
+  `v-model:open`) never opened, and Reka defaults such as `loop` and `unmountOnHide` were
+  overridden. They now forward only the props you set (`useForwardProps`).
+- **Coloured borders never showed** (React + Vue stylesheet): the global `* { border-color }`
+  reset sat outside any cascade layer, so it beat every Tailwind utility —
+  `border-transparent`, `border-destructive`, `border-success`, `border-primary` all rendered
+  in the foreground colour (ghost buttons kept a border). It now lives in `@layer base`;
+  `stylesheet-parity.test.ts` guards it.
+- `@boldkit/mcp`: the `boldkit` base item now installs with `shadcn init` (was `add`).
+
+### Changed
+- Docs-site floors: `radix-ui` ^1.8.1 (Popover `aria-controls`, Select/Slider inside forms),
+  `recharts` ^3.11.0.
+- `@boldkit/mcp` 0.2.0 / `boldkit` CLI 0.1.5: the catalog now includes Chat, Toast,
+  Questionnaire, NumberField, Trace, Code Block, the theme presets, fonts and the base item.
+
+---
+
+## [3.6.0] — 2026-10-10 — Chat kit, Toast, Questionnaire, NumberField + the 2026 ecosystem update
+
+New components, the 2026 dependency majors, and a set of fixes for installs that were
+already failing on fresh projects. Verified end to end: every React item installed into a
+fresh Vite 8 + TypeScript 6 project with strict (isolated) installs, and every Vue item into
+Nuxt 4.6.1 — including `future.compatibilityVersion: 5` and a Vue 3.6 RC Vapor component.
+
+### Added
+- **Chat kit** (React + Vue, one `chat` item): `MessageScroller` (auto-follow while at the
+  bottom via ResizeObserver, jump-to-latest with unread count, anchored history prepends,
+  `scrollToMessage`), `Message`, `Bubble` (variants, reactions, collapsible), `Attachment`
+  (image/file, upload progress, stretched link) and `Marker` (separators, shimmering live status).
+- **Toast** (React + Vue) — first-party brutalist toast stacks with an imperative
+  `toast()` / `toast.promise()` API, stacking that fans out on hover/focus, swipe, and
+  screen-reader announcement of in-place updates. Sonner stays as it was.
+- **Questionnaire** (React + Vue) — one-question-per-screen flows: single / multiple / text,
+  "Other…", skip, conditional `when`, A/B/C and 1/2/3 shortcuts, native form serialization.
+- **NumberField** (React + Vue on Reka's primitive) — min/max/step, keyboard, Intl formatting
+  (incl. non-Latin digits, compact and accounting formats), press-and-hold, wheel.
+- **Theme presets are installable**: `shadcn add @boldkit/theme-<name>` (14 presets, React + Vue).
+- **`boldkit` base item** — `npx shadcn@latest init https://boldkit.dev/r/boldkit.json` sets up
+  the stylesheet, motion system, utils and the new **`font-outfit` / `font-dm-mono`** items.
+- **React 19.3 `<ViewTransition>`** — re-exported from the motion module with a passthrough
+  fallback on older React; BoldKit's recipes work as classes (`enter="bk-stamp"`).
+  `startViewTransition(cb, recipe, { types })` in both frameworks for `:active-view-transition-type()`.
+- `.bk-scrollbar` (thin foreground scrollbar) and a styled native `<select>` picker
+  (`appearance: base-select`, Chromium) for `NativeSelect`; other browsers are unchanged.
+
+### Changed
+- React primitives now come from the unified **`radix-ui`** package (was 25 `@radix-ui/react-*`).
+- Vue icons moved to **`@lucide/vue`** (`lucide-vue-next` is deprecated); Vue items need
+  **reka-ui ^2.11**.
+- **Vue `Drawer` runs on Reka's native Drawer** (vaul-vue removed). `direction`,
+  `activeSnapPoint` and `dismissible` keep working; other vaul-only props are accepted no-ops.
+- Body font stack is now `'Outfit Variable', 'Outfit', …` in all three stylesheets (the React
+  registry stylesheet previously fell back to Inter).
+- **`variant` on Vue `DonutChart` / `RadarChart` / `RadialBarChart` is now chart geometry**,
+  as in React (`separated`; `filled` / `outlined`; `stacked` / `nested`). The container
+  border/shadow style moved to a new **`containerVariant`** prop in both frameworks. A
+  container value (`elevated`, `flat`, …) passed to `variant` is still honoured — deprecated.
+  The docs already showed `variant="separated"` / `"outlined"` for Vue; those now work.
+- **Vue `RadialBarChart` scales to `max(values)`**, not `max × 1.2` — the largest value fills
+  its ring, as in React. Vue `RadarChart` likewise drops its 1.2× headroom (React: `dataMax`).
+- **Vue `RadarChart` `showLegend` defaults to `true`**, as in React.
+- **Vue chart `height` accepts a number (px)**, as in React; CSS strings still work.
+
+### Fixed — fresh installs that were failing
+- **DataTable broke on TanStack Table 9** (now `latest`): the registry pins `@tanstack/*-table@^8`.
+- **`date-picker` failed to compile on react-day-picker 10**: `initialFocus` → `autoFocus`
+  (valid in 9 and 10).
+- **Vue toasts were unstyled on vue-sonner 2**: `Sonner.vue` now imports `vue-sonner/style.css`.
+- **Copy-paste blocks/templates imported brand icons lucide 1.x removed** (`Github`, `Twitter`,
+  `Linkedin`, …) — redefined locally with `createLucideIcon` in both frameworks.
+- **8 components failed `tsc` in a default Vite project** (`process.env` without `@types/node`):
+  each now declares `process` locally; bundlers still replace `process.env.NODE_ENV`.
+- **Vue SFCs failed to compile in Nuxt without TypeScript, or with TypeScript 7** ("Failed to
+  resolve extends base type" — issue #10): the Vue `utils` item declares `typescript@<7`.
+- **Undeclared dependencies** (break under pnpm): cva, reka-ui, `@internationalized/date`,
+  `embla-carousel`, `@lucide/vue`, `lucide-react`, `tw-animate-css` added where imported.
+- **`multi-step-form` installed shadcn's components** — its registry deps were unscoped.
+- **Theme items wrote `hsl(hsl(…))` on Tailwind v4** (the CLI wraps channel cssVars): theme
+  items now ship `css`, not `cssVars`.
+- **Calendar navigation escaped its card** (nav buttons anchored to the nearest positioned
+  ancestor) — `months` is now the positioning context.
+- **Vue `DonutChart` / `RadialBarChart` rendered at zero width** inside the flex container.
+- **Vue `funnel-chart`, `treemap-chart`, `sankey-chart`, `heatmap-chart` installs were broken.**
+  They pull `chart-utils` via `registryDependencies`, but `public/r/vue/chart-utils.json` was a
+  hand-written file nothing regenerated — it predated `useResolvedChart`, so the installed
+  charts imported a missing export. The Vue registry build now generates it from source.
+
+### Tooling
+- `registry:audit` now also runs `scripts/audit-registry-deps.mjs`: every import in a shipped
+  file must be declared (by the item or its registry deps), registry deps must be scoped, and
+  `process.env` needs a local declaration. `--latest` flags unpinned deps whose npm major moved.
+- Stylesheet parity test covers the new v3.6 utilities block.
+
+---
+
 ## [3.5.4] — 2026-09-20 — Audit pass: accessibility, correctness, and real gates
 
 A full audit of the React and Vue sources (UI, charts, shapes, canvas effects, motion)

@@ -88,7 +88,9 @@ function PageLoader() {
 
 // Wrap a lazy page element in the shared Suspense boundary.
 const page = (element: React.ReactNode) => (
-  <Suspense fallback={<PageLoader />}>{element}</Suspense>
+  <Suspense fallback={<PageLoader />}>
+    {element}
+  </Suspense>
 )
 
 function App() {

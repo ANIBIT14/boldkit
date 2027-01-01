@@ -155,3 +155,29 @@ describe('reduced motion', () => {
     }
   )
 })
+
+describe('v3.6 utilities block', () => {
+  // Hand-copied into all three globals like the motion layer; one block, one
+  // pair of markers, so "same everywhere" is a byte comparison.
+  const block = (css: string) => {
+    const m = css.match(/\/\* ===== BoldKit v3\.6 utilities[\s\S]*?\/\* ===== end BoldKit v3\.6 utilities ===== \*\//)
+    return m?.[0] ?? null
+  }
+
+  it('is present and byte-identical in every globals.css', () => {
+    const blocks = Object.values(GLOBALS).map((rel) => block(read(rel)))
+    expect(blocks.every(Boolean)).toBe(true)
+    expect(new Set(blocks).size).toBe(1)
+  })
+})
+
+describe('global border colour', () => {
+  // An unlayered `* { border-color }` beats every `@layer utilities` rule, so
+  // border-transparent / border-destructive / border-success silently rendered
+  // in the border colour. The reset must live inside a layer.
+  it.each(Object.entries(GLOBALS))('%s keeps `* { border-border }` inside @layer base', (_, file) => {
+    const css = read(file)
+    expect(css).not.toMatch(/^\*\s*\{\s*@apply border-border;/m)
+    expect(css).toMatch(/@layer base\s*\{\s*\*\s*\{\s*@apply border-border;/)
+  })
+})

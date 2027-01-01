@@ -333,7 +333,7 @@ export function ComponentDoc({
       <div>
         <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
           <div className="flex items-center gap-3">
-            <Badge variant="secondary">Component</Badge>
+            <Badge variant="secondary" className="h-9 px-4 border-3">Component</Badge>
             <OpenInV0Button name={componentRegistryName} />
           </div>
           <FrameworkToggle size="sm" />

@@ -1,8 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
-import { Github, Mail, ArrowUpRight, Package, BarChart3, LayoutGrid, Shield } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Mail, ArrowUpRight } from 'lucide-react'
+import { Github } from '@/components/icons/brand'
 
 const DISPLAY: React.CSSProperties = { fontFamily: "'Bebas Neue', sans-serif" }
 const MONO: React.CSSProperties = { fontFamily: "'DM Mono', monospace" }
@@ -42,65 +42,6 @@ export function Footer() {
   return (
     <footer className="border-t-3 border-foreground">
 
-      {/* ── Hero section: always-dark bg ── */}
-      <div className="bg-neutral-950 text-white px-4 py-14 sm:py-16">
-        <div className="container mx-auto">
-
-          {/* Giant wordmark */}
-          <div className="mb-8">
-            <p
-              className="text-[clamp(80px,18vw,220px)] leading-none tracking-tight text-white/10 select-none pointer-events-none"
-              style={DISPLAY}
-              aria-hidden="true"
-            >
-              BUILD BOLD
-            </p>
-            <p className="text-base sm:text-lg text-white/70 font-medium -mt-3 sm:-mt-5 pl-1">
-              A neubrutalism UI library for{' '}
-              <span className="text-white font-bold">React</span>{' '}
-              <span className="text-[#42b883] font-bold">Vue 3</span>
-              {' '}and{' '}
-              <span className="text-[#ff3e00] font-bold">Svelte</span>
-            </p>
-          </div>
-
-          {/* What's included grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-0 max-w-2xl border-3 border-white/20 overflow-hidden">
-            {[
-              { icon: Package,    value: '50+',  label: 'Components', desc: 'React, Vue, Svelte', accent: '#f87171' },
-              { icon: BarChart3,  value: '10',   label: 'Chart Types', desc: 'Recharts + ECharts', accent: '#4db8a8' },
-              { icon: LayoutGrid, value: '15',   label: 'Blocks',     desc: 'Copy & paste',     accent: '#fcd34d' },
-              { icon: Shield,     value: 'MIT',  label: 'License',    desc: 'Free forever',     accent: '#5cdb5c' },
-            ].map((item, i) => {
-              const Icon = item.icon
-              return (
-                <div
-                  key={item.label}
-                  className={cn(
-                    'p-5 bg-white/5 hover:bg-white/8 transition-colors border-white/20',
-                    // Mobile (2-col): right border on col 0 only (not col 1, 3)
-                    i % 2 === 0 ? 'border-r-3' : '',
-                    // sm+ (4-col): right border on all but last
-                    i < 3 ? 'sm:border-r-3' : 'sm:border-r-0',
-                  )}
-                >
-                  <Icon className="h-4 w-4 mb-3" style={{ color: item.accent }} />
-                  <div
-                    className="text-2xl font-black leading-none text-white mb-1"
-                    style={DISPLAY}
-                  >
-                    {item.value}
-                  </div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-white mb-0.5">{item.label}</div>
-                  <div className="text-[10px] text-white/40">{item.desc}</div>
-                </div>
-              )
-            })}
-          </div>
-
-        </div>
-      </div>
-
       {/* ── Links grid ── */}
       <div className="bg-background px-4 py-12">
         <div className="container mx-auto">
@@ -116,10 +57,10 @@ export function Footer() {
                   loading="lazy"
                 />
                 <span className="text-xl leading-none" style={DISPLAY}>BoldKit</span>
-                <Badge variant="secondary" className="text-[9px] px-1 py-0 h-4">v3.5</Badge>
+                <Badge variant="secondary" className="text-[9px] px-1 py-0 h-4">v3.6</Badge>
               </Link>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-[220px]">
-                Neubrutalism UI components for React and Vue 3. Open source, MIT licensed.
+                Neubrutalism UI components for React, Vue 3, and Svelte. Open source, MIT licensed.
               </p>
               {/* Social icons */}
               <div className="flex items-center gap-2 pt-1">
